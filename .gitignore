@@ -1,0 +1,9 @@
+# Large files (exceed GitHub 100MB limit)
+chembl_extended.db
+downloads/chembl_36_sqlite.tar.gz
+
+# Empty error logs
+*.err
+
+# Claude config
+.claude/

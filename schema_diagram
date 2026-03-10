@@ -1,0 +1,399 @@
+digraph schema {
+	graph [bgcolor=white concentrate=false dpi=150 fontname=Helvetica fontsize=18 label="Drug Discovery Integrated Database Schema
+ChEMBL 36 + DGIdb 5.0 + TTD 2024" labeljust=c labelloc=t nodesep=0.6 pad=0.5 rankdir=TB ranksep=0.8 splines=polyline]
+	node [fontname=Helvetica fontsize=9 shape=plain]
+	edge [arrowsize=0.7 color="#95A5A6" fontname=Helvetica fontsize=8]
+	molecule_dictionary [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">molecule_dictionary</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#E74C3C">PK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pref_name"><FONT>pref_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="chembl_id"><FONT COLOR="#3498DB">FK chembl_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="max_phase"><FONT>max_phase</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molecule_type"><FONT>molecule_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="first_approval"><FONT>first_approval</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="withdrawn_flag"><FONT>withdrawn_flag</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">SMALLINT</FONT></TD></TR>
+</TABLE>>]
+	compound_structures [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">compound_structures</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#E74C3C">PK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="standard_inchi_key"><FONT>standard_inchi_key</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="canonical_smiles"><FONT>canonical_smiles</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	compound_properties [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">compound_properties</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#E74C3C">PK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="full_mwt"><FONT>full_mwt</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="alogp"><FONT>alogp</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="hba"><FONT>hba</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="hbd"><FONT>hbd</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="psa"><FONT>psa</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="qed_weighted"><FONT>qed_weighted</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+</TABLE>>]
+	compound_records [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">compound_records</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="record_id"><FONT COLOR="#E74C3C">PK record_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="doc_id"><FONT COLOR="#3498DB">FK doc_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="compound_name"><FONT>compound_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	molecule_synonyms [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">molecule_synonyms</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molsyn_id"><FONT COLOR="#E74C3C">PK molsyn_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="syn_type"><FONT>syn_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="synonyms"><FONT>synonyms</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	molecule_hierarchy [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">molecule_hierarchy</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#E74C3C">PK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="parent_molregno"><FONT COLOR="#3498DB">FK parent_molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="active_molregno"><FONT COLOR="#3498DB">FK active_molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+</TABLE>>]
+	target_dictionary [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">target_dictionary</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#E74C3C">PK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="target_type"><FONT>target_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pref_name"><FONT>pref_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="organism"><FONT>organism</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="chembl_id"><FONT COLOR="#3498DB">FK chembl_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	target_components [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">target_components</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="targcomp_id"><FONT COLOR="#E74C3C">PK targcomp_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#3498DB">FK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="component_id"><FONT COLOR="#3498DB">FK component_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+</TABLE>>]
+	component_sequences [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">component_sequences</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="component_id"><FONT COLOR="#E74C3C">PK component_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="accession"><FONT>accession</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="component_type"><FONT>component_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="organism"><FONT>organism</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	binding_sites [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#2C3E50"><B><FONT COLOR="white">binding_sites</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="site_id"><FONT COLOR="#E74C3C">PK site_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="site_name"><FONT>site_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#3498DB">FK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+</TABLE>>]
+	assays [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1B4F72"><B><FONT COLOR="white">assays</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="assay_id"><FONT COLOR="#E74C3C">PK assay_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="doc_id"><FONT COLOR="#3498DB">FK doc_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#3498DB">FK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="assay_type"><FONT>assay_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="chembl_id"><FONT>chembl_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	activities [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1B4F72"><B><FONT COLOR="white">activities</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="activity_id"><FONT COLOR="#E74C3C">PK activity_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="assay_id"><FONT COLOR="#3498DB">FK assay_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="record_id"><FONT COLOR="#3498DB">FK record_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="standard_type"><FONT>standard_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="standard_value"><FONT>standard_value</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="standard_units"><FONT>standard_units</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pchembl_value"><FONT>pchembl_value</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+</TABLE>>]
+	docs [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1B4F72"><B><FONT COLOR="white">docs</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="doc_id"><FONT COLOR="#E74C3C">PK doc_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="journal"><FONT>journal</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="year"><FONT>year</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pubmed_id"><FONT>pubmed_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="title"><FONT>title</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	drug_mechanism [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1A5276"><B><FONT COLOR="white">drug_mechanism</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="mec_id"><FONT COLOR="#E74C3C">PK mec_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#3498DB">FK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="mechanism_of_action"><FONT>mechanism_of_action</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="action_type"><FONT>action_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	drug_indication [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1A5276"><B><FONT COLOR="white">drug_indication</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="drugind_id"><FONT COLOR="#E74C3C">PK drugind_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="record_id"><FONT COLOR="#3498DB">FK record_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="mesh_heading"><FONT>mesh_heading</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="max_phase_for_ind"><FONT>max_phase_for_ind</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">NUMERIC</FONT></TD></TR>
+</TABLE>>]
+	products [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1A5276"><B><FONT COLOR="white">products</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="product_id"><FONT COLOR="#E74C3C">PK product_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="trade_name"><FONT>trade_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="dosage_form"><FONT>dosage_form</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="route"><FONT>route</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	formulations [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1A5276"><B><FONT COLOR="white">formulations</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="formulation_id"><FONT COLOR="#E74C3C">PK formulation_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="product_id"><FONT COLOR="#3498DB">FK product_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="record_id"><FONT COLOR="#3498DB">FK record_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+</TABLE>>]
+	atc_classification [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1A5276"><B><FONT COLOR="white">atc_classification</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="level5"><FONT COLOR="#E74C3C">PK level5</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="who_name"><FONT>who_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="level1_description"><FONT>level1_description</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+</TABLE>>]
+	molecule_atc_classification [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1A5276"><B><FONT COLOR="white">molecule_atc_classification</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="mol_atc_id"><FONT COLOR="#E74C3C">PK mol_atc_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="level5"><FONT COLOR="#3498DB">FK level5</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">VARCHAR</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">BIGINT</FONT></TD></TR>
+</TABLE>>]
+	dgidb_drugs [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1E8449"><B><FONT COLOR="white">dgidb_drugs</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="dgidb_drug_id"><FONT COLOR="#E74C3C">PK dgidb_drug_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="drug_name"><FONT>drug_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="concept_id"><FONT>concept_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="approval_status"><FONT>approval_status</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	dgidb_drug_aliases [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1E8449"><B><FONT COLOR="white">dgidb_drug_aliases</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="dgidb_drug_id"><FONT COLOR="#E74C3C">PK dgidb_drug_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="alias"><FONT COLOR="#E74C3C">PK alias</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	dgidb_genes [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1E8449"><B><FONT COLOR="white">dgidb_genes</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="dgidb_gene_id"><FONT COLOR="#E74C3C">PK dgidb_gene_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="gene_symbol"><FONT>gene_symbol</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="entrez_id"><FONT>entrez_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#3498DB">FK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+</TABLE>>]
+	dgidb_gene_categories [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1E8449"><B><FONT COLOR="white">dgidb_gene_categories</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="dgidb_gene_id"><FONT COLOR="#E74C3C">PK dgidb_gene_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="category"><FONT COLOR="#E74C3C">PK category</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source"><FONT>source</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	dgidb_interactions [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1E8449"><B><FONT COLOR="white">dgidb_interactions</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="interaction_id"><FONT COLOR="#E74C3C">PK interaction_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="dgidb_gene_id"><FONT COLOR="#3498DB">FK dgidb_gene_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="dgidb_drug_id"><FONT COLOR="#3498DB">FK dgidb_drug_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="interaction_score"><FONT>interaction_score</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">REAL</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_count"><FONT>source_count</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+</TABLE>>]
+	dgidb_interaction_types [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1E8449"><B><FONT COLOR="white">dgidb_interaction_types</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="interaction_id"><FONT COLOR="#E74C3C">PK interaction_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="interaction_type"><FONT COLOR="#E74C3C">PK interaction_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="directionality"><FONT>directionality</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	dgidb_interaction_sources [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#1E8449"><B><FONT COLOR="white">dgidb_interaction_sources</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="interaction_id"><FONT COLOR="#E74C3C">PK interaction_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_db"><FONT COLOR="#E74C3C">PK source_db</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_trust_level"><FONT>source_trust_level</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pmid"><FONT>pmid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	ttd_drugs [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#B7950B"><B><FONT COLOR="white">ttd_drugs</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="ttd_drug_id"><FONT COLOR="#E74C3C">PK ttd_drug_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="drug_name"><FONT>drug_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pubchem_cid"><FONT>pubchem_cid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#3498DB">FK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="highest_clinical_status"><FONT>highest_clinical_status</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	ttd_targets [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#B7950B"><B><FONT COLOR="white">ttd_targets</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="ttd_target_id"><FONT COLOR="#E74C3C">PK ttd_target_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="target_name"><FONT>target_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="uniprot_id"><FONT>uniprot_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#3498DB">FK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+</TABLE>>]
+	ttd_drug_target_mapping [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#B7950B"><B><FONT COLOR="white">ttd_drug_target_mapping</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="ttd_drug_id"><FONT COLOR="#E74C3C">PK ttd_drug_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="ttd_target_id"><FONT COLOR="#E74C3C">PK ttd_target_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="mechanism_of_action"><FONT>mechanism_of_action</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="activity_type"><FONT>activity_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	ttd_diseases [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#B7950B"><B><FONT COLOR="white">ttd_diseases</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="ttd_target_id"><FONT COLOR="#3498DB">FK ttd_target_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="disease_name"><FONT>disease_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="icd11_code"><FONT>icd11_code</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="therapeutic_area"><FONT>therapeutic_area</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	compound_xrefs [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#6C3483"><B><FONT COLOR="white">compound_xrefs</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#E74C3C">PK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_db"><FONT COLOR="#E74C3C">PK source_db</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_id"><FONT COLOR="#E74C3C">PK source_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="confidence"><FONT>confidence</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	compound_pubchem_xref [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#6C3483"><B><FONT COLOR="white">compound_pubchem_xref</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#E74C3C">PK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pubchem_cid"><FONT COLOR="#E74C3C">PK pubchem_cid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source"><FONT>source</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="confidence"><FONT>confidence</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	cross_dataset_drug_map [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#6C3483"><B><FONT COLOR="white">cross_dataset_drug_map</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="map_id"><FONT COLOR="#E74C3C">PK map_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_db"><FONT>source_db</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_drug_id"><FONT>source_drug_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT>molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="match_method"><FONT>match_method</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tanimoto"><FONT>tanimoto</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">REAL</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tanimoto_verdict"><FONT>tanimoto_verdict</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	import_metadata [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#6C3483"><B><FONT COLOR="white">import_metadata</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="source_db"><FONT COLOR="#E74C3C">PK source_db</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="version"><FONT>version</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="import_date"><FONT>import_date</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">DATE</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="record_count"><FONT>record_count</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+</TABLE>>]
+	aging_pathways [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#A04000"><B><FONT COLOR="white">aging_pathways</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pathway_id"><FONT COLOR="#E74C3C">PK pathway_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pathway_name"><FONT>pathway_name</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pathway_source"><FONT>pathway_source</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	compound_aging_annotation [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#A04000"><B><FONT COLOR="white">compound_aging_annotation</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="molregno"><FONT COLOR="#E74C3C">PK molregno</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="aging_relevance_score"><FONT>aging_relevance_score</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">REAL</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="senolytic"><FONT>senolytic</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="geroprotector"><FONT>geroprotector</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+</TABLE>>]
+	target_aging_annotation [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4">
+<TR><TD COLSPAN="2" BGCOLOR="#A04000"><B><FONT COLOR="white">target_aging_annotation</FONT></B></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="tid"><FONT COLOR="#E74C3C">PK tid</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="pathway_id"><FONT COLOR="#E74C3C">PK pathway_id</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">INT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="annotation_source"><FONT>annotation_source</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="evidence_type"><FONT>evidence_type</FONT></TD><TD ALIGN="LEFT"><FONT COLOR="#7F8C8D">TEXT</FONT></TD></TR>
+</TABLE>>]
+	{
+		rank=same
+		molecule_dictionary
+		target_dictionary
+	}
+	{
+		rank=same
+		compound_structures
+		compound_properties
+		target_components
+		component_sequences
+	}
+	{
+		rank=same
+		molecule_synonyms
+		molecule_hierarchy
+		binding_sites
+	}
+	{
+		rank=same
+		assays
+		activities
+		docs
+	}
+	{
+		rank=same
+		drug_mechanism
+		drug_indication
+		compound_records
+	}
+	{
+		rank=same
+		formulations
+		products
+		atc_classification
+		molecule_atc_classification
+	}
+	subgraph cluster_dgidb {
+		color="#1E8449" fontcolor="#1E8449" fontname="Helvetica Bold" fontsize=14 label="DGIdb 5.0" style=dashed
+		dgidb_drugs
+		dgidb_drug_aliases
+		dgidb_genes
+		dgidb_gene_categories
+		dgidb_interactions
+		dgidb_interaction_types
+		dgidb_interaction_sources
+	}
+	subgraph cluster_ttd {
+		color="#B7950B" fontcolor="#B7950B" fontname="Helvetica Bold" fontsize=14 label="TTD 2024" style=dashed
+		ttd_drugs
+		ttd_targets
+		ttd_drug_target_mapping
+		ttd_diseases
+	}
+	subgraph cluster_bridge {
+		color="#6C3483" fontcolor="#6C3483" fontname="Helvetica Bold" fontsize=14 label="Cross-Database Integration" style=dashed
+		compound_xrefs
+		compound_pubchem_xref
+		cross_dataset_drug_map
+		import_metadata
+	}
+	subgraph cluster_aging {
+		color="#A04000" fontcolor="#A04000" fontname="Helvetica Bold" fontsize=14 label="Aging Annotations" style=dashed
+		aging_pathways
+		compound_aging_annotation
+		target_aging_annotation
+	}
+	compound_structures:molregno -> molecule_dictionary:molregno
+	compound_properties:molregno -> molecule_dictionary:molregno
+	molecule_synonyms:molregno -> molecule_dictionary:molregno
+	molecule_hierarchy:molregno -> molecule_dictionary:molregno
+	compound_records:molregno -> molecule_dictionary:molregno
+	molecule_atc_classification:molregno -> molecule_dictionary:molregno
+	target_components:tid -> target_dictionary:tid
+	target_components:component_id -> component_sequences:component_id
+	binding_sites:tid -> target_dictionary:tid
+	assays:tid -> target_dictionary:tid
+	assays:doc_id -> docs:doc_id
+	activities:assay_id -> assays:assay_id
+	activities:molregno -> molecule_dictionary:molregno
+	activities:record_id -> compound_records:record_id
+	compound_records:doc_id -> docs:doc_id
+	drug_mechanism:molregno -> molecule_dictionary:molregno
+	drug_mechanism:tid -> target_dictionary:tid
+	drug_indication:molregno -> molecule_dictionary:molregno
+	drug_indication:record_id -> compound_records:record_id
+	formulations:product_id -> products:product_id
+	formulations:molregno -> molecule_dictionary:molregno
+	molecule_atc_classification:level5 -> atc_classification:level5
+	dgidb_interactions:dgidb_drug_id -> dgidb_drugs:dgidb_drug_id
+	dgidb_interactions:dgidb_gene_id -> dgidb_genes:dgidb_gene_id
+	dgidb_drug_aliases:dgidb_drug_id -> dgidb_drugs:dgidb_drug_id
+	dgidb_gene_categories:dgidb_gene_id -> dgidb_genes:dgidb_gene_id
+	dgidb_interaction_types:interaction_id -> dgidb_interactions:interaction_id
+	dgidb_interaction_sources:interaction_id -> dgidb_interactions:interaction_id
+	dgidb_drugs:molregno -> molecule_dictionary:molregno [color="#1E8449" penwidth=2 style=dashed]
+	dgidb_genes:tid -> target_dictionary:tid [color="#1E8449" penwidth=2 style=dashed]
+	ttd_drug_target_mapping:ttd_drug_id -> ttd_drugs:ttd_drug_id
+	ttd_drug_target_mapping:ttd_target_id -> ttd_targets:ttd_target_id
+	ttd_diseases:ttd_target_id -> ttd_targets:ttd_target_id
+	ttd_drugs:molregno -> molecule_dictionary:molregno [color="#B7950B" penwidth=2 style=dashed]
+	ttd_targets:tid -> target_dictionary:tid [color="#B7950B" penwidth=2 style=dashed]
+	compound_xrefs:molregno -> molecule_dictionary:molregno [color="#6C3483" penwidth=1.5]
+	compound_pubchem_xref:molregno -> molecule_dictionary:molregno [color="#6C3483" penwidth=1.5]
+	compound_aging_annotation:molregno -> molecule_dictionary:molregno [color="#A04000" penwidth=1.5]
+	target_aging_annotation:tid -> target_dictionary:tid [color="#A04000" penwidth=1.5]
+	target_aging_annotation:pathway_id -> aging_pathways:pathway_id [color="#A04000" penwidth=1.5]
+	legend [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6">
+<TR><TD COLSPAN="2" BGCOLOR="#34495E"><B><FONT COLOR="white">Legend</FONT></B></TD></TR>
+<TR><TD BGCOLOR="#2C3E50"><FONT COLOR="white">  </FONT></TD><TD ALIGN="LEFT">ChEMBL 36 Core</TD></TR>
+<TR><TD BGCOLOR="#1A5276"><FONT COLOR="white">  </FONT></TD><TD ALIGN="LEFT">ChEMBL Drugs/Products</TD></TR>
+<TR><TD BGCOLOR="#1B4F72"><FONT COLOR="white">  </FONT></TD><TD ALIGN="LEFT">ChEMBL Assays/Activities</TD></TR>
+<TR><TD BGCOLOR="#1E8449"><FONT COLOR="white">  </FONT></TD><TD ALIGN="LEFT">DGIdb 5.0</TD></TR>
+<TR><TD BGCOLOR="#B7950B"><FONT COLOR="white">  </FONT></TD><TD ALIGN="LEFT">TTD 2024</TD></TR>
+<TR><TD BGCOLOR="#6C3483"><FONT COLOR="white">  </FONT></TD><TD ALIGN="LEFT">Cross-DB Integration</TD></TR>
+<TR><TD BGCOLOR="#A04000"><FONT COLOR="white">  </FONT></TD><TD ALIGN="LEFT">Aging Annotations</TD></TR>
+<TR><TD COLSPAN="2" ALIGN="LEFT"><FONT COLOR="#E74C3C">PK</FONT> = Primary Key, <FONT COLOR="#3498DB">FK</FONT> = Foreign Key</TD></TR>
+<TR><TD COLSPAN="2" ALIGN="LEFT">Dashed lines = cross-database links</TD></TR>
+</TABLE>> shape=plain]
+	{
+		rank=sink
+		legend
+		import_metadata
+	}
+}

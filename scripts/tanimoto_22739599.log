@@ -1,0 +1,87 @@
+========================================
+Tanimoto Computation Job
+Started: Tue Mar  3 15:03:48 PST 2026
+Host: r21
+DRUGDB_DIR: /bigdata/girkelab/bamba002/drug_discovery_db
+========================================
+Database: /bigdata/girkelab/bamba002/drug_discovery_db/chembl_extended.db
+Dry run: False
+
+Name-matched pairs to process: 9337
+  Progress: 200/9337 processed (0 scored, 3 no source SMILES, 197 no ChEMBL SMILES)
+  Progress: 400/9337 processed (0 scored, 8 no source SMILES, 392 no ChEMBL SMILES)
+  Progress: 600/9337 processed (149 scored, 8 no source SMILES, 443 no ChEMBL SMILES)
+  Progress: 800/9337 processed (300 scored, 8 no source SMILES, 492 no ChEMBL SMILES)
+  Progress: 1000/9337 processed (444 scored, 8 no source SMILES, 548 no ChEMBL SMILES)
+  Progress: 1200/9337 processed (614 scored, 8 no source SMILES, 578 no ChEMBL SMILES)
+  Progress: 1400/9337 processed (795 scored, 8 no source SMILES, 597 no ChEMBL SMILES)
+  Progress: 1600/9337 processed (959 scored, 9 no source SMILES, 632 no ChEMBL SMILES)
+  Progress: 1800/9337 processed (1130 scored, 11 no source SMILES, 659 no ChEMBL SMILES)
+  Progress: 2000/9337 processed (1303 scored, 12 no source SMILES, 685 no ChEMBL SMILES)
+  Progress: 2200/9337 processed (1423 scored, 12 no source SMILES, 765 no ChEMBL SMILES)
+  Progress: 2400/9337 processed (1538 scored, 13 no source SMILES, 849 no ChEMBL SMILES)
+  Progress: 2600/9337 processed (1700 scored, 13 no source SMILES, 887 no ChEMBL SMILES)
+  Progress: 2800/9337 processed (1856 scored, 15 no source SMILES, 929 no ChEMBL SMILES)
+  Progress: 3000/9337 processed (2054 scored, 15 no source SMILES, 931 no ChEMBL SMILES)
+  Progress: 3200/9337 processed (2203 scored, 15 no source SMILES, 982 no ChEMBL SMILES)
+  Progress: 3400/9337 processed (2359 scored, 15 no source SMILES, 1026 no ChEMBL SMILES)
+  Progress: 3600/9337 processed (2537 scored, 18 no source SMILES, 1045 no ChEMBL SMILES)
+  Progress: 3800/9337 processed (2718 scored, 18 no source SMILES, 1064 no ChEMBL SMILES)
+  Progress: 4000/9337 processed (2831 scored, 20 no source SMILES, 1149 no ChEMBL SMILES)
+  Progress: 4200/9337 processed (2944 scored, 22 no source SMILES, 1234 no ChEMBL SMILES)
+  Progress: 4400/9337 processed (3103 scored, 24 no source SMILES, 1273 no ChEMBL SMILES)
+  Progress: 4600/9337 processed (3301 scored, 24 no source SMILES, 1275 no ChEMBL SMILES)
+  Progress: 4800/9337 processed (3460 scored, 24 no source SMILES, 1316 no ChEMBL SMILES)
+  Progress: 5000/9337 processed (3639 scored, 24 no source SMILES, 1337 no ChEMBL SMILES)
+  Progress: 5200/9337 processed (3805 scored, 24 no source SMILES, 1371 no ChEMBL SMILES)
+  Progress: 5400/9337 processed (3920 scored, 24 no source SMILES, 1456 no ChEMBL SMILES)
+  Progress: 5600/9337 processed (4096 scored, 26 no source SMILES, 1478 no ChEMBL SMILES)
+  Progress: 5800/9337 processed (4264 scored, 27 no source SMILES, 1509 no ChEMBL SMILES)
+  Progress: 6000/9337 processed (4414 scored, 31 no source SMILES, 1555 no ChEMBL SMILES)
+  Progress: 6200/9337 processed (4577 scored, 33 no source SMILES, 1590 no ChEMBL SMILES)
+  Progress: 6400/9337 processed (4742 scored, 37 no source SMILES, 1621 no ChEMBL SMILES)
+  Progress: 6600/9337 processed (4877 scored, 37 no source SMILES, 1686 no ChEMBL SMILES)
+  Progress: 6800/9337 processed (5062 scored, 40 no source SMILES, 1698 no ChEMBL SMILES)
+  Progress: 7000/9337 processed (5231 scored, 46 no source SMILES, 1723 no ChEMBL SMILES)
+  Progress: 7200/9337 processed (5383 scored, 47 no source SMILES, 1770 no ChEMBL SMILES)
+  Progress: 7400/9337 processed (5445 scored, 48 no source SMILES, 1907 no ChEMBL SMILES)
+  Progress: 7600/9337 processed (5588 scored, 50 no source SMILES, 1962 no ChEMBL SMILES)
+  Progress: 7800/9337 processed (5767 scored, 51 no source SMILES, 1982 no ChEMBL SMILES)
+  Progress: 8000/9337 processed (5950 scored, 53 no source SMILES, 1997 no ChEMBL SMILES)
+  Progress: 8200/9337 processed (6129 scored, 55 no source SMILES, 2016 no ChEMBL SMILES)
+  Progress: 8400/9337 processed (6313 scored, 57 no source SMILES, 2030 no ChEMBL SMILES)
+  Progress: 8600/9337 processed (6507 scored, 58 no source SMILES, 2035 no ChEMBL SMILES)
+  Progress: 8800/9337 processed (6703 scored, 61 no source SMILES, 2036 no ChEMBL SMILES)
+  Progress: 9000/9337 processed (6848 scored, 61 no source SMILES, 2091 no ChEMBL SMILES)
+  Progress: 9200/9337 processed (7013 scored, 70 no source SMILES, 2117 no ChEMBL SMILES)
+
+=== Tanimoto computation complete ===
+  Total pairs:         9337
+  Scores computed:     7128
+  No ChEMBL SMILES:    2133
+  No source SMILES:    76
+
+=== Tanimoto verdict distribution (name-matched DGIdb pairs) ===
+  Verdict               Count     Avg     Min     Max
+  ---------------------------------------------------
+  confirmed              8326   0.998   0.851   1.000
+  no_structure           2209     N/A     N/A     N/A
+  similar_warn            646   0.662   0.400   0.849
+  false_positive          151   0.249     N/A   0.397
+
+=== False positive examples (Tanimoto < 0.40) ===
+  DGIdb drug                     ChEMBL name                    method                     Tanimoto
+  ---------------------------------------------------------------------------------------------------
+  RUBIDIUM RB-82                 RUBIDIUM RB-82                 drug_name_exact              0.0000
+  ARSENIC TRIOXIDE               ARSENIC TRIOXIDE               drug_name_exact              0.0000
+  ZINC                           ZINC CHLORIDE                  drug_name_exact              0.0000
+  TALC                           TALC                           drug_name_exact              0.0000
+  ALUMINUM                       ALUMINUM ACETATE               drug_name_exact              0.0000
+  XENON-133                      XENON XE 133                   drug_name_exact              0.0000
+  CADAVERINE                     CADAVERINE TARTRATE            drug_name_exact              0.0000
+  ZINC CHLORIDE                  ZINC CHLORIDE                  drug_name_exact              0.0000
+  ALUMINUM HYDROXIDE             ALUMINUM HYDROXIDE             drug_name_exact              0.0000
+  ALUMINUM CHLORIDE              ALUMINUM CHLORIDE              drug_name_exact              0.0000
+========================================
+Finished: Tue Mar  3 16:08:13 PST 2026
+========================================

@@ -1,0 +1,103 @@
+Loading anaconda/2021.11-py39_0
+  ERROR: couldn't execute "logger": no such file or directory
+=== DGIdb Mapping Fix ===
+Date: Fri Feb 13 18:19:30 PST 2026
+Clearing old DGIdb tables...
+DGIdb tables cleared.
+Database path: /rhome/bamba002/bigdata/drug_discovery_db/chembl_extended.db
+Downloads path: /rhome/bamba002/bigdata/drug_discovery_db/downloads
+============================================================
+DGIdb Import v2 (with mapping fixes)
+============================================================
+
+--- Building ChEMBL mappings ---
+  ChEMBL ID -> molregno: 2878135 entries
+  ChEMBL pref_name entries (with normalized): 49903
+  ChEMBL synonym entries added (with normalized): 82665
+  Total name -> molregno mappings: 132568
+
+--- Building gene symbol -> tid mapping ---
+  ChEMBL accession -> tid: 12253 mappings
+  UniProt gene_symbol -> accession: 26316 mappings
+  Gene symbols resolved to tid: 5996
+
+--- Importing DGIdb drugs ---
+  NOTE: Stripped HTML from dgidb_drugs.tsv (no header before HTML)
+  NOTE: Applied known headers (7 cols) for dgidb_drugs.tsv
+  Columns: ['concept_id', 'drug_name', 'approved', 'immunotherapy', 'anti_neoplastic', 'source_db_name', 'source_db_version']
+  Total rows: 81562
+  Detected columns: drug_name=drug_name, claim_name=None, concept=concept_id, approved=approved
+
+  Imported 81562 DGIdb drugs
+  Mapped to ChEMBL: 58575 (71.8%)
+  Mapping breakdown:
+    drug_name_exact: 58316
+    unmapped: 22987
+    drug_name_normalized: 259
+
+--- Importing DGIdb genes ---
+  NOTE: Stripped HTML from dgidb_genes.tsv (no header before HTML)
+  WARNING: Column count mismatch in dgidb_genes.tsv: got 2, expected 5
+    Current columns: ['BaderLab', 'Feb-14']
+    Expected headers: ['gene_claim_name', 'gene_name', 'entrez_id', 'source_db_name', 'source_db_version']
+    File may be severely corrupted or a different version.
+    Downstream code will attempt best-effort or fallback parse.
+  Columns: ['BaderLab', 'Feb-14']
+  WARNING: genes.tsv appears corrupted (2 cols, no recognized gene columns)
+  Falling back to extracting gene data from interactions.tsv...
+  Building gene table from interactions.tsv as fallback...
+  NOTE: Stripped HTML from dgidb_interactions.tsv (no header before HTML)
+  NOTE: Applied known headers (12 cols) for dgidb_interactions.tsv
+  Extracted 5011 unique genes from interactions.tsv
+  Detected columns: claim=None, symbol=gene_name, entrez=entrez_id, ensembl=None
+  Imported 5011 DGIdb genes (3067 mapped to ChEMBL tid, 61.2%)
+
+--- Importing DGIdb interactions ---
+  NOTE: Stripped HTML from dgidb_interactions.tsv (no header before HTML)
+  NOTE: Applied known headers (12 cols) for dgidb_interactions.tsv
+  Columns: ['entrez_id', 'gene_name', 'interaction_claim_source', 'source_db_version', 'interaction_types', 'interaction_group_score', 'drug_claim_name', 'drug_concept_id', 'drug_name', 'approved', 'immunotherapy', 'anti_neoplastic']
+  Detected: gene=gene_name, drug=drug_name, types=interaction_types, source=interaction_claim_source
+    Processed 50000 interactions...
+
+  Imported 90054 DGIdb interactions
+  Drug IDs resolved: 87659 (97.3%)
+  Gene IDs resolved: 90054 (100.0%)
+  Interaction types imported: 30035
+  Interaction sources imported: 90054
+  Unresolved drug IDs (sample): ['Bicyclic heteroaryl amide derivative 3', 'PMID25980951-Compound-42', 'PMID27788040-Compound-6b', 'PMID28766366-Compound-Scheme4Upper', 'Sulfonamide derivative 9']
+
+--- Importing DGIdb gene categories ---
+  NOTE: Stripped HTML from dgidb_categories.tsv (no header before HTML)
+  WARNING: Column count mismatch in dgidb_categories.tsv: got 2, expected 6
+    Current columns: ['arIntelligence', '9/4/20']
+    Expected headers: ['gene_claim_name', 'gene_name', 'entrez_id', 'category', 'source_db_name', 'source_db_version']
+    File may be severely corrupted or a different version.
+    Downstream code will attempt best-effort or fallback parse.
+  Columns: ['arIntelligence', '9/4/20']
+  Detected: gene=None, category=None, source=None
+  ERROR: Cannot find category column. Skipping.
+
+============================================================
+DGIdb v2 import complete!
+============================================================
+
+=== Quick Validation ===
+metric       total  mapped  pct 
+-----------  -----  ------  ----
+DGIdb drugs  31649  11332   35.8
+metric       total  mapped  pct 
+-----------  -----  ------  ----
+DGIdb genes  5011   3067    61.2
+tbl                rows 
+-----------------  -----
+Interaction types  30035
+tbl                   rows
+--------------------  ----
+Non-empty categories  0   
+source  interactions
+------  ------------
+ChEMBL  9897515     
+DGIdb   81306       
+TTD     45219       
+
+=== Done at Fri Feb 13 18:23:09 PST 2026 ===

@@ -1,0 +1,124 @@
+========================================
+Tanimoto Computation Job
+Started: Fri Mar  6 03:38:30 PST 2026
+Host: r21
+DRUGDB_DIR: /bigdata/girkelab/bamba002/drug_discovery_db
+========================================
+Database: /bigdata/girkelab/bamba002/drug_discovery_db/chembl_extended.db
+Dry run: False
+
+Name-matched pairs to process: 16614
+  Progress: 200/16614 processed (179 scored, 3 no source SMILES, 18 no ChEMBL SMILES)
+  Progress: 400/16614 processed (363 scored, 4 no source SMILES, 33 no ChEMBL SMILES)
+  Progress: 600/16614 processed (533 scored, 4 no source SMILES, 63 no ChEMBL SMILES)
+  Progress: 800/16614 processed (662 scored, 6 no source SMILES, 132 no ChEMBL SMILES)
+  Progress: 1000/16614 processed (788 scored, 6 no source SMILES, 206 no ChEMBL SMILES)
+  Progress: 1200/16614 processed (912 scored, 6 no source SMILES, 282 no ChEMBL SMILES)
+  Progress: 1400/16614 processed (1108 scored, 6 no source SMILES, 286 no ChEMBL SMILES)
+  Progress: 1600/16614 processed (1288 scored, 7 no source SMILES, 305 no ChEMBL SMILES)
+  Progress: 1800/16614 processed (1448 scored, 9 no source SMILES, 343 no ChEMBL SMILES)
+  Progress: 2000/16614 processed (1619 scored, 10 no source SMILES, 371 no ChEMBL SMILES)
+  Progress: 2200/16614 processed (1814 scored, 12 no source SMILES, 374 no ChEMBL SMILES)
+  Progress: 2400/16614 processed (1997 scored, 12 no source SMILES, 391 no ChEMBL SMILES)
+  Progress: 2600/16614 processed (2164 scored, 12 no source SMILES, 424 no ChEMBL SMILES)
+  Progress: 2800/16614 processed (2304 scored, 12 no source SMILES, 484 no ChEMBL SMILES)
+  Progress: 3000/16614 processed (2459 scored, 12 no source SMILES, 529 no ChEMBL SMILES)
+  Progress: 3200/16614 processed (2614 scored, 12 no source SMILES, 574 no ChEMBL SMILES)
+  Progress: 3400/16614 processed (2800 scored, 12 no source SMILES, 588 no ChEMBL SMILES)
+  Progress: 3600/16614 processed (2990 scored, 12 no source SMILES, 598 no ChEMBL SMILES)
+  Progress: 3800/16614 processed (3156 scored, 13 no source SMILES, 631 no ChEMBL SMILES)
+  Progress: 4000/16614 processed (3330 scored, 14 no source SMILES, 656 no ChEMBL SMILES)
+  Progress: 4200/16614 processed (3501 scored, 16 no source SMILES, 683 no ChEMBL SMILES)
+  Progress: 4400/16614 processed (3625 scored, 16 no source SMILES, 759 no ChEMBL SMILES)
+  Progress: 4600/16614 processed (3745 scored, 16 no source SMILES, 839 no ChEMBL SMILES)
+  Progress: 4800/16614 processed (3912 scored, 16 no source SMILES, 872 no ChEMBL SMILES)
+  Progress: 5000/16614 processed (4067 scored, 18 no source SMILES, 915 no ChEMBL SMILES)
+  Progress: 5200/16614 processed (4253 scored, 18 no source SMILES, 929 no ChEMBL SMILES)
+  Progress: 5400/16614 processed (4434 scored, 18 no source SMILES, 948 no ChEMBL SMILES)
+  Progress: 5600/16614 processed (4584 scored, 18 no source SMILES, 998 no ChEMBL SMILES)
+  Progress: 5800/16614 processed (4749 scored, 19 no source SMILES, 1032 no ChEMBL SMILES)
+  Progress: 6000/16614 processed (4944 scored, 20 no source SMILES, 1036 no ChEMBL SMILES)
+  Progress: 6200/16614 processed (5123 scored, 20 no source SMILES, 1057 no ChEMBL SMILES)
+  Progress: 6400/16614 processed (5286 scored, 22 no source SMILES, 1092 no ChEMBL SMILES)
+  Progress: 6600/16614 processed (5386 scored, 24 no source SMILES, 1190 no ChEMBL SMILES)
+  Progress: 6800/16614 processed (5527 scored, 25 no source SMILES, 1248 no ChEMBL SMILES)
+  Progress: 7000/16614 processed (5701 scored, 26 no source SMILES, 1273 no ChEMBL SMILES)
+  Progress: 7200/16614 processed (5899 scored, 26 no source SMILES, 1275 no ChEMBL SMILES)
+  Progress: 7400/16614 processed (6058 scored, 26 no source SMILES, 1316 no ChEMBL SMILES)
+  Progress: 7600/16614 processed (6239 scored, 26 no source SMILES, 1335 no ChEMBL SMILES)
+  Progress: 7800/16614 processed (6431 scored, 26 no source SMILES, 1343 no ChEMBL SMILES)
+  Progress: 8000/16614 processed (6583 scored, 26 no source SMILES, 1391 no ChEMBL SMILES)
+  Progress: 8200/16614 processed (6703 scored, 26 no source SMILES, 1471 no ChEMBL SMILES)
+  Progress: 8400/16614 processed (6894 scored, 28 no source SMILES, 1478 no ChEMBL SMILES)
+  Progress: 8600/16614 processed (7060 scored, 29 no source SMILES, 1511 no ChEMBL SMILES)
+  Progress: 8800/16614 processed (7251 scored, 31 no source SMILES, 1518 no ChEMBL SMILES)
+  Progress: 9000/16614 processed (7409 scored, 33 no source SMILES, 1558 no ChEMBL SMILES)
+  Progress: 9200/16614 processed (7601 scored, 34 no source SMILES, 1565 no ChEMBL SMILES)
+  Progress: 9400/16614 processed (7774 scored, 36 no source SMILES, 1590 no ChEMBL SMILES)
+  Progress: 9600/16614 processed (7948 scored, 37 no source SMILES, 1615 no ChEMBL SMILES)
+  Progress: 9800/16614 processed (8134 scored, 39 no source SMILES, 1627 no ChEMBL SMILES)
+  Progress: 10000/16614 processed (8330 scored, 39 no source SMILES, 1631 no ChEMBL SMILES)
+  Progress: 10200/16614 processed (8474 scored, 39 no source SMILES, 1687 no ChEMBL SMILES)
+  Progress: 10400/16614 processed (8668 scored, 40 no source SMILES, 1692 no ChEMBL SMILES)
+  Progress: 10600/16614 processed (8859 scored, 42 no source SMILES, 1699 no ChEMBL SMILES)
+  Progress: 10800/16614 processed (9047 scored, 47 no source SMILES, 1706 no ChEMBL SMILES)
+  Progress: 11000/16614 processed (9229 scored, 48 no source SMILES, 1723 no ChEMBL SMILES)
+  Progress: 11200/16614 processed (9421 scored, 49 no source SMILES, 1730 no ChEMBL SMILES)
+  Progress: 11400/16614 processed (9569 scored, 50 no source SMILES, 1781 no ChEMBL SMILES)
+  Progress: 11600/16614 processed (9630 scored, 50 no source SMILES, 1920 no ChEMBL SMILES)
+  Progress: 11800/16614 processed (9793 scored, 52 no source SMILES, 1955 no ChEMBL SMILES)
+  Progress: 12000/16614 processed (9991 scored, 52 no source SMILES, 1957 no ChEMBL SMILES)
+  Progress: 12200/16614 processed (10186 scored, 52 no source SMILES, 1962 no ChEMBL SMILES)
+  Progress: 12400/16614 processed (10377 scored, 52 no source SMILES, 1971 no ChEMBL SMILES)
+  Progress: 12600/16614 processed (10575 scored, 52 no source SMILES, 1973 no ChEMBL SMILES)
+  Progress: 12800/16614 processed (10770 scored, 53 no source SMILES, 1977 no ChEMBL SMILES)
+  Progress: 13000/16614 processed (10970 scored, 53 no source SMILES, 1977 no ChEMBL SMILES)
+  Progress: 13200/16614 processed (11165 scored, 53 no source SMILES, 1982 no ChEMBL SMILES)
+  Progress: 13400/16614 processed (11354 scored, 55 no source SMILES, 1991 no ChEMBL SMILES)
+  Progress: 13600/16614 processed (11527 scored, 57 no source SMILES, 2016 no ChEMBL SMILES)
+  Progress: 13800/16614 processed (11715 scored, 57 no source SMILES, 2028 no ChEMBL SMILES)
+  Progress: 14000/16614 processed (11911 scored, 59 no source SMILES, 2030 no ChEMBL SMILES)
+  Progress: 14200/16614 processed (12103 scored, 61 no source SMILES, 2036 no ChEMBL SMILES)
+  Progress: 14400/16614 processed (12292 scored, 63 no source SMILES, 2045 no ChEMBL SMILES)
+  Progress: 14600/16614 processed (12448 scored, 63 no source SMILES, 2089 no ChEMBL SMILES)
+  Progress: 14800/16614 processed (12635 scored, 63 no source SMILES, 2102 no ChEMBL SMILES)
+  Progress: 15000/16614 processed (12833 scored, 63 no source SMILES, 2104 no ChEMBL SMILES)
+  Progress: 15200/16614 processed (13029 scored, 63 no source SMILES, 2108 no ChEMBL SMILES)
+  Progress: 15400/16614 processed (13225 scored, 63 no source SMILES, 2112 no ChEMBL SMILES)
+  Progress: 15600/16614 processed (13412 scored, 72 no source SMILES, 2116 no ChEMBL SMILES)
+  Progress: 15800/16614 processed (13606 scored, 73 no source SMILES, 2121 no ChEMBL SMILES)
+  Progress: 16000/16614 processed (13805 scored, 73 no source SMILES, 2122 no ChEMBL SMILES)
+  Progress: 16200/16614 processed (14004 scored, 74 no source SMILES, 2122 no ChEMBL SMILES)
+  Progress: 16400/16614 processed (14200 scored, 75 no source SMILES, 2125 no ChEMBL SMILES)
+  Progress: 16600/16614 processed (14393 scored, 78 no source SMILES, 2129 no ChEMBL SMILES)
+
+=== Tanimoto computation complete ===
+  Total pairs:         16614
+  Scores computed:     14403
+  No ChEMBL SMILES:    2133
+  No source SMILES:    78
+
+=== Tanimoto verdict distribution (name-matched DGIdb pairs) ===
+  Verdict               Count     Avg     Min     Max
+  ---------------------------------------------------
+  confirmed             13212   0.999   0.850   1.000
+  no_structure           2211     N/A     N/A     N/A
+  similar_warn           1021   0.666   0.400   0.849
+  false_positive          170   0.259     N/A   0.397
+
+=== False positive examples (Tanimoto < 0.40) ===
+  DGIdb drug                     ChEMBL name                    method                     Tanimoto
+  ---------------------------------------------------------------------------------------------------
+  RUBIDIUM RB-82                 RUBIDIUM RB-82                 drug_name_exact              0.0000
+  ARSENIC TRIOXIDE               ARSENIC TRIOXIDE               drug_name_exact              0.0000
+  ZINC                           ZINC CHLORIDE                  drug_name_exact              0.0000
+  TALC                           TALC                           drug_name_exact              0.0000
+  ALUMINUM                       ALUMINUM ACETATE               drug_name_exact              0.0000
+  XENON-133                      XENON XE 133                   drug_name_exact              0.0000
+  CADAVERINE                     CADAVERINE TARTRATE            drug_name_exact              0.0000
+  ZINC CHLORIDE                  ZINC CHLORIDE                  drug_name_exact              0.0000
+  ALUMINUM HYDROXIDE             ALUMINUM HYDROXIDE             drug_name_exact              0.0000
+  ALUMINUM CHLORIDE              ALUMINUM CHLORIDE              drug_name_exact              0.0000
+========================================
+Finished: Fri Mar  6 06:16:13 PST 2026
+========================================

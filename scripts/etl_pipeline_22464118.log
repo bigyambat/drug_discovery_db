@@ -1,0 +1,111 @@
+
+CondaError: Run 'conda init' before 'conda activate'
+
+=== Starting ETL Pipeline ===
+Date: Fri Feb  6 03:14:44 PST 2026
+Working directory: /rhome/bamba002/bigdata/drug_discovery_db
+Database: /rhome/bamba002/bigdata/drug_discovery_db/chembl_extended.db
+
+=== Step 1: Creating extension tables ===
+
+=== Step 2: Importing DGIdb ===
+Database path: /rhome/bamba002/bigdata/drug_discovery_db/chembl_extended.db
+Downloads path: /rhome/bamba002/bigdata/drug_discovery_db/downloads
+Building mappings...
+  ChEMBL pref_name entries: 48029
+  ChEMBL synonym entries added: 80078
+  ChEMBL ID mappings: 2878135
+  Drug name mappings: 128107
+  UniProt mappings: 12253
+
+Importing DGIdb data...
+  NOTE: Stripped HTML header from dgidb_drugs.tsv
+  DGIdb drugs.tsv columns: ['rxcui:142432', 'CLONIDINE HYDROCHLORIDE', 'TRUE', 'FALSE', 'FALSE.1', 'Drugs@FDA', '20240410']
+Imported 81561 DGIdb drugs (0 mapped to ChEMBL by name, 0.0%)
+  NOTE: Stripped HTML header from dgidb_genes.tsv
+Imported 80211 DGIdb genes
+  NOTE: Stripped HTML header from dgidb_interactions.tsv
+  Processed 10000 interactions...
+  Processed 20000 interactions...
+  Processed 30000 interactions...
+  Processed 40000 interactions...
+  Processed 50000 interactions...
+  Processed 60000 interactions...
+  Processed 70000 interactions...
+  Processed 80000 interactions...
+  Processed 90000 interactions...
+Imported 98230 DGIdb interactions
+  NOTE: Stripped HTML header from dgidb_categories.tsv
+Imported 32773 gene categories
+
+DGIdb import complete!
+
+=== Step 3: Checking compound mappings ===
+Database path: /rhome/bamba002/bigdata/drug_discovery_db/chembl_extended.db
+Downloads path: /rhome/bamba002/bigdata/drug_discovery_db/downloads
+
+TTD drug mapping coverage: 20464/42938 (47.7%)
+  inchikey: 20464 compounds
+
+TTD target mapping coverage: 2439/4298 (56.7%)
+
+ChEMBL compounds with InChIKey: 2854815
+ChEMBL compounds with ChEBI ID: N/A (no chebi column in this ChEMBL version)
+
+To improve mapping coverage, consider:
+  - Download UniChem bulk data for PubChem CID -> ChEMBL mapping
+  - Use UniProt ID mapping service for gene-level cross-references
+
+=== Step 4: Importing TTD ===
+Database path: /rhome/bamba002/bigdata/drug_discovery_db/chembl_extended.db
+Downloads path: /rhome/bamba002/bigdata/drug_discovery_db/downloads
+Building mappings...
+  ChEMBL accession-to-tid: 12253 mappings
+  Loaded 205155 UniProt entry name -> accession mappings
+  Entry names resolved to tid: 6202
+  Combined mapping size: 18455
+  UniProt-to-tid mappings: 18455
+  NOTE: No ChEBI column in molecule_dictionary (normal for some ChEMBL versions).
+        InChIKey matching (strategy 1) will be used as the primary mapping method.
+  ChEMBL InChIKey index: 2854815 compounds
+  ChEMBL ChEBI index: 0 compounds
+  Strategy 1 - InChIKey matches (P1-02): 20464
+  Strategy 2 - ChEBI matches (P1-03): 0
+  Total TTD-to-ChEMBL drug mappings: 20464
+
+Importing TTD data...
+Imported 4298 TTD targets
+Extracted 45236 drug-target pairs from DRUGINFO lines
+Imported 42938 TTD drugs
+Imported 45236 drug-target mappings
+Imported 10876 target-disease associations from P1-06
+Imported 30314 drug-disease associations from P1-05
+
+TTD import complete!
+
+=== Step 5: Creating unified views ===
+
+=== Step 6: Running validation ===
+molecule_dictionary|2878135
+target_dictionary|17803
+activities|24267312
+dgidb_drugs|81561
+dgidb_genes|80211
+dgidb_interactions|392920
+ttd_drugs|42938
+ttd_targets|4298
+ttd_drug_target_mapping|45219
+compound_xrefs|20464
+target_xrefs|2439
+DGIdb drugs with molregno|0.0
+TTD drugs with molregno|47.66
+TTD targets with tid|56.75
+DGIdb genes with tid|0.0
+CHEMBL1201631|INSULIN HUMAN|0
+CHEMBL25|ASPIRIN|366
+CHEMBL428|TROVAFLOXACIN|101
+DGIdb|2024-Feb|2026-02-06|98230|Drugs: 81561, Genes: 80211, Categories: 32773
+TTD|2024|2026-02-06|45236|Targets: 4298, Drugs: 42938, Drug-target pairs: 45236, Target-diseases: 10876, Drug-diseases: 30314
+
+=== ETL Pipeline Complete ===
+Date: Fri Feb  6 03:57:10 PST 2026

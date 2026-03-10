@@ -1,0 +1,52 @@
+========================================
+Tanimoto Computation Job
+Started: Sat Mar  7 23:37:42 PST 2026
+Host: r21
+DRUGDB_DIR: /bigdata/girkelab/bamba002/drug_discovery_db
+========================================
+Database: /bigdata/girkelab/bamba002/drug_discovery_db/chembl_extended.db
+Dry run: False
+
+Name-matched pairs to process: 2211
+  Progress: 200/2211 processed (3 scored, 3 no source SMILES, 194 no ChEMBL SMILES)
+  Progress: 400/2211 processed (4 scored, 8 no source SMILES, 388 no ChEMBL SMILES)
+  Progress: 600/2211 processed (4 scored, 8 no source SMILES, 588 no ChEMBL SMILES)
+  Progress: 800/2211 processed (4 scored, 12 no source SMILES, 784 no ChEMBL SMILES)
+  Progress: 1000/2211 processed (4 scored, 14 no source SMILES, 982 no ChEMBL SMILES)
+  Progress: 1200/2211 processed (4 scored, 20 no source SMILES, 1176 no ChEMBL SMILES)
+  Progress: 1400/2211 processed (4 scored, 22 no source SMILES, 1374 no ChEMBL SMILES)
+  Progress: 1600/2211 processed (4 scored, 30 no source SMILES, 1566 no ChEMBL SMILES)
+  Progress: 1800/2211 processed (4 scored, 45 no source SMILES, 1751 no ChEMBL SMILES)
+  Progress: 2000/2211 processed (4 scored, 47 no source SMILES, 1949 no ChEMBL SMILES)
+  Progress: 2200/2211 processed (5 scored, 70 no source SMILES, 2125 no ChEMBL SMILES)
+
+=== Tanimoto computation complete ===
+  Total pairs:         2211
+  Scores computed:     5
+  No ChEMBL SMILES:    2133
+  No source SMILES:    73
+
+=== Tanimoto verdict distribution (name-matched DGIdb pairs) ===
+  Verdict               Count     Avg     Min     Max
+  ---------------------------------------------------
+  confirmed             13217   0.999   0.850   1.000
+  no_structure           2206     N/A     N/A     N/A
+  similar_warn           1021   0.666   0.400   0.849
+  false_positive          170   0.259     N/A   0.397
+
+=== False positive examples (Tanimoto < 0.40) ===
+  DGIdb drug                     ChEMBL name                    method                     Tanimoto
+  ---------------------------------------------------------------------------------------------------
+  RUBIDIUM RB-82                 RUBIDIUM RB-82                 drug_name_exact              0.0000
+  ARSENIC TRIOXIDE               ARSENIC TRIOXIDE               drug_name_exact              0.0000
+  ZINC                           ZINC CHLORIDE                  drug_name_exact              0.0000
+  TALC                           TALC                           drug_name_exact              0.0000
+  ALUMINUM                       ALUMINUM ACETATE               drug_name_exact              0.0000
+  XENON-133                      XENON XE 133                   drug_name_exact              0.0000
+  CADAVERINE                     CADAVERINE TARTRATE            drug_name_exact              0.0000
+  ZINC CHLORIDE                  ZINC CHLORIDE                  drug_name_exact              0.0000
+  ALUMINUM HYDROXIDE             ALUMINUM HYDROXIDE             drug_name_exact              0.0000
+  ALUMINUM CHLORIDE              ALUMINUM CHLORIDE              drug_name_exact              0.0000
+========================================
+Finished: Sat Mar  7 23:38:33 PST 2026
+========================================
